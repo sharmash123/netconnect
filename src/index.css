@@ -1,0 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-brand-main: #060810;
+  --color-brand-panels: #0b0d17;
+  --color-brand-hover: #10121e;
+  --color-brand-violet: #7c6ff7;
+  --color-brand-teal: #14c8b0;
+  --color-brand-amber: #f5a623;
+  --color-brand-rose: #f04e6a;
+  --color-brand-emerald: #22d98a;
+
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'Fira Code', monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-main text-white font-sans antialiased selection:bg-brand-violet/30;
+    margin: 0;
+    min-height: 100vh;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-brand-panels/80 backdrop-blur-md border border-white/10 rounded-2xl shadow-xl;
+  }
+  
+  .glass-card {
+    @apply bg-[#121420]/70 backdrop-blur-sm border border-white/5 rounded-xl hover:bg-brand-hover hover:border-white/10 transition-all duration-300;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-violet to-brand-teal;
+  }
+}
+
+/* Custom Scrollbar for a premium feel */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #060810;
+}
+::-webkit-scrollbar-thumb {
+  background: #1f2235;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2a2e45;
+}
